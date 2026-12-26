@@ -1,24 +1,17 @@
-# Snowflake keys & certificates
 *.p8
 *.p12
 *.pfx
 *.pem
 *.key
 secrets/
-
-# Environment & credentials
 .env
 .env.*
 connections.toml
-
-# Logs & generated reports
 logs/
 *.log
 *.log.jsonl
 *.csv
 test-results.xml
-
-# OS / Editor
 .DS_Store
 Thumbs.db
 .vscode/
