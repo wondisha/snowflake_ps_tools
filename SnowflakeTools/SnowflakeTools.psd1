@@ -1,6 +1,6 @@
 @{
     RootModule           = 'SnowflakeTools.psm1'
-    ModuleVersion        = '0.2.0'
+    ModuleVersion        = '0.3.0'
     CompatiblePSEditions = @('Core', 'Desktop')
     GUID                 = 'a7e3c9f2-4b81-4d9a-9c52-8e1f0d3b6a44'
     Author               = 'Wondi Wolde'
@@ -24,7 +24,10 @@
         'Get-SfActiveSession',
         'Stop-SfQuery',
         'Invoke-SfSessionCleanup',
-        'Send-SfAlert'
+        'Send-SfAlert',
+        'Get-SfLongRunningQuery', 
+        'Get-SfWarehouseSpillage'
+        
     )
     CmdletsToExport      = @()
     VariablesToExport    = @()
