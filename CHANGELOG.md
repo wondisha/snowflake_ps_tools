@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.3.0] - 2026-12-27
+
+### Added
+- Diagnostic & query-control cmdlets: `Get-SfLongRunningQuery`, `Get-SfWarehouseSpillage`, and `Stop-SfQuery` (with `-WhatIf` support for `SYSTEM$CANCEL_QUERY`).
+- Auto-computed RSA SHA256 fingerprint in `New-SfJwtToken` via .NET (`ExportSubjectPublicKeyInfo` + `SHA256.HashData`), making `-PublicKeyFingerprint` optional in `Connect-SfInstance`.
+- Automatic `KEYPAIR_JWT` token refresh in `Invoke-SfQuery` before expiration (55-minute refresh window stored in `TokenExpiresAt`) to prevent mid-session `390144` errors.
+
+### Fixed
+- Elapsed-time reporting in `Get-SfActiveSession`.
+- Cross-account key-pair ergonomics by removing the requirement to manually pass `-PublicKeyFingerprint`.
+- PowerShell 7 (`pwsh`) compatibility with `ImportFromPem` and validated `SnowflakeTools.psd1` exports.
+
+### Testing
+- Validated `SnowflakeTools.psd1` (`v0.3.0`) with `Test-ModuleManifest`.
+- Passed 6/6 unit tests in `Tests\Diagnostics.Tests.ps1` using Pester v6.3.0.
+
+## [0.2.0]
+<!-- keep your existing 0.2.0 notes here untouched -->
+
+
+# Changelog
+
 All notable changes to `SnowflakeTools` are documented in this file.
 
 ## [0.2.0] - 2026-12-26
