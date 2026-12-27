@@ -12,7 +12,7 @@
         [Convert]::ToBase64String($Bytes).TrimEnd('=').Replace('+', '-').Replace('/', '_')
     }
     $account       = ($AccountIdentifier.Split('.')[0]).ToUpper()
-    $qualifiedUser = "$account.$($User.ToUpper())"
+    $qualifiedUser = "$account.$User"
     $now           = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
     $exp           = $now + ($LifetimeMinutes * 60)
 
