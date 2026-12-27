@@ -1,0 +1,42 @@
+name: Release SnowflakeTools
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate module manifest
+        run: |
+          Test-ModuleManifest -Path './SnowflakeTools/SnowflakeTools.psd1' -ErrorAction Stop
+
+      - name: Install and run Pester tests
+        run: |
+          Install-Module -Name Pester -MinimumVersion 5.0 -Scope CurrentUser -Force -SkipPublisherCheck
+          Import-Module Pester -MinimumVersion 5.0 -Force
+          $config = New-PesterConfiguration
+          $config.Run.Path = './Tests'
+          $config.Run.Exit = $true
+          $config.Output.Verbosity = 'Detailed'
+          Invoke-Pester -Configuration $config
+
+      - name: Publish to PowerShell Gallery
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          PSGALLERY_API_KEY: ${{ secrets.PSGALLERY_API_KEY }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:PSGALLERY_API_KEY)) {
+            throw "PSGALLERY_API_KEY secret is not configured."
+          }
+          Publish-Module -Path './SnowflakeTools' -NuGetApiKey $env:PSGALLERY_API_KEY -Force
