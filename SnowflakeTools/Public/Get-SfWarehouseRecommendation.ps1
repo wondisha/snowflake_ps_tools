@@ -1,4 +1,41 @@
-﻿function Get-SfWarehouseRecommendation {
+﻿<#
+.SYNOPSIS
+    Generates right-sizing and auto-suspend recommendations for virtual warehouses.
+
+.DESCRIPTION
+    Correlates warehouse configuration, credit consumption, and load/queueing metrics
+    to flag idle warehouses, high AUTO_SUSPEND timeouts, high queueing, and downsizing
+    candidates. Handles blank or null warehouse sizes cleanly as 'Unknown'.
+
+.PARAMETER DaysBack
+    Number of days to look back for credit consumption.
+
+.PARAMETER HoursLoadLookback
+    Number of hours to look back for average running and queued load metrics.
+
+.PARAMETER HighQueueThreshold
+    Average queued load threshold that triggers a scale-up or multi-cluster recommendation.
+
+.PARAMETER LowRunningThreshold
+    Average running load threshold below which non-X-Small warehouses are flagged for downsizing.
+
+.PARAMETER MaxAutoSuspendSec
+    Target maximum AUTO_SUSPEND value in seconds before recommending a lower timeout.
+
+.EXAMPLE
+    Get-SfWarehouseRecommendation
+
+    Generates recommendations using default lookback windows and thresholds.
+
+.EXAMPLE
+    Get-SfWarehouseRecommendation -DaysBack 14 -MaxAutoSuspendSec 60 -HighQueueThreshold 0.3
+
+    Evaluates warehouses using a 14-day credit lookback and stricter queueing/auto-suspend thresholds.
+
+.LINK
+    https://github.com/wondisha/snowflake_ps_tools
+#>
+function Get-SfWarehouseRecommendation {
     [CmdletBinding()]
     param(
         [int]$DaysBack = 30,

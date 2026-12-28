@@ -1,4 +1,40 @@
-﻿function Invoke-SfQuery {
+﻿<#
+.SYNOPSIS
+    Executes a SQL statement against the Snowflake SQL REST API.
+
+.DESCRIPTION
+    Submits a SQL query using the active Connect-SfInstance session, polls for completion
+    if executed asynchronously, and returns the parsed result objects.
+
+.PARAMETER Query
+    The SQL statement to execute in Snowflake.
+
+.PARAMETER Role
+    Optional role override for executing the query.
+
+.PARAMETER Warehouse
+    Optional virtual warehouse override for executing the query.
+
+.PARAMETER PollIntervalSeconds
+    Interval in seconds between status polls for asynchronous statements.
+
+.PARAMETER TimeoutSeconds
+    Maximum time in seconds to wait for the query to complete.
+
+.EXAMPLE
+    Invoke-SfQuery -Query 'SELECT CURRENT_USER(), CURRENT_ROLE(), CURRENT_WAREHOUSE();'
+
+    Executes a SQL query using the active session defaults.
+
+.EXAMPLE
+    Invoke-SfQuery -Query 'SHOW WAREHOUSES;' -Role 'SYSADMIN' -Warehouse 'COMPUTE_WH' -TimeoutSeconds 120
+
+    Executes a query with explicit role, warehouse, and timeout overrides.
+
+.LINK
+    https://github.com/wondisha/snowflake_ps_tools
+#>
+function Invoke-SfQuery {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)][string]$Query,

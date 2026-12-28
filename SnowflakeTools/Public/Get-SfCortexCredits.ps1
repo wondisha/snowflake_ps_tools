@@ -1,4 +1,34 @@
-﻿function Get-SfCortexCredits {
+﻿<#
+.SYNOPSIS
+    Retrieves Snowflake Cortex AI credit consumption.
+
+.DESCRIPTION
+    Reports Cortex AI credit usage over a lookback window, optionally filtered by user
+    and limited to the top consumers for FinOps monitoring and chargeback.
+
+.PARAMETER DaysBack
+    Number of days to look back for Cortex credit consumption.
+
+.PARAMETER UserName
+    Optional Snowflake username to filter Cortex usage.
+
+.PARAMETER Top
+    Maximum number of top records to return.
+
+.EXAMPLE
+    Get-SfCortexCredits -DaysBack 30
+
+    Shows Cortex AI credit usage over the past 30 days.
+
+.EXAMPLE
+    Get-SfCortexCredits -DaysBack 7 -UserName 'ANALYST_1' -Top 10
+
+    Shows the top 10 Cortex credit usage entries for ANALYST_1 in the last 7 days.
+
+.LINK
+    https://github.com/wondisha/snowflake_ps_tools
+#>
+function Get-SfCortexCredits {
     [CmdletBinding()]
     param([int]$DaysBack = 30, [string]$UserName, [int]$Top = 50)
     $userFilter = if ($UserName) { "AND U.NAME = '$($UserName.Replace("'", "''"))'" } else { '' }

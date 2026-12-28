@@ -1,4 +1,28 @@
-﻿function Get-SfWarehouse {
+﻿<#
+.SYNOPSIS
+    Lists virtual warehouses and their configurations.
+
+.DESCRIPTION
+    Retrieves Snowflake virtual warehouse properties such as size, state, auto-suspend
+    settings, and cluster counts, optionally filtered by warehouse name.
+
+.PARAMETER Name
+    Optional virtual warehouse name to filter results.
+
+.EXAMPLE
+    Get-SfWarehouse
+
+    Lists all virtual warehouses visible to the current role.
+
+.EXAMPLE
+    Get-SfWarehouse -Name 'COMPUTE_WH'
+
+    Returns configuration details for COMPUTE_WH.
+
+.LINK
+    https://github.com/wondisha/snowflake_ps_tools
+#>
+function Get-SfWarehouse {
     [CmdletBinding()]
     param([string]$Name)
     $warehouses = foreach ($wh in (Invoke-SfQuery -Query 'SHOW WAREHOUSES')) {

@@ -1,4 +1,31 @@
-﻿function Get-SfActiveSession {
+﻿<#
+.SYNOPSIS
+    Retrieves currently active queries and sessions in Snowflake.
+
+.DESCRIPTION
+    Queries active Snowflake sessions via the SQL REST API so you can inspect running
+    workloads, identify blocking or long-running statements, and optionally filter by warehouse.
+
+.PARAMETER WarehouseName
+    Optional virtual warehouse name to filter active sessions.
+
+.PARAMETER ResultLimit
+    Maximum number of active session records to return.
+
+.EXAMPLE
+    Get-SfActiveSession
+
+    Lists currently active Snowflake sessions across accessible warehouses.
+
+.EXAMPLE
+    Get-SfActiveSession -WarehouseName 'COMPUTE_WH' -ResultLimit 25
+
+    Returns up to 25 active sessions running on COMPUTE_WH.
+
+.LINK
+    https://github.com/wondisha/snowflake_ps_tools
+#>
+function Get-SfActiveSession {
     [CmdletBinding()]
     param([string]$WarehouseName, [int]$ResultLimit = 100)
     $whereWh = if ($WarehouseName) { "AND WAREHOUSE_NAME = '$($WarehouseName.Replace("'", "''"))'" } else { '' }

@@ -1,4 +1,37 @@
-﻿function Get-SfWarehouseSpillage {
+﻿<#
+.SYNOPSIS
+    Reports queries spilling memory to local or remote storage.
+
+.DESCRIPTION
+    Identifies Snowflake warehouse spillage events to pinpoint memory-constrained queries
+    that benefit from warehouse resizing or query optimization.
+
+.PARAMETER Warehouse
+    Optional virtual warehouse name to filter spillage results.
+
+.PARAMETER DaysBack
+    Number of days to look back for spillage events.
+
+.PARAMETER RemoteOnly
+    When specified, returns only queries that spilled to remote storage.
+
+.PARAMETER Top
+    Maximum number of spillage records to return.
+
+.EXAMPLE
+    Get-SfWarehouseSpillage -DaysBack 7 -Top 20
+
+    Returns the top 20 spilling queries from the last 7 days.
+
+.EXAMPLE
+    Get-SfWarehouseSpillage -Warehouse 'ETL_WH' -RemoteOnly
+
+    Lists queries on ETL_WH that spilled to remote storage.
+
+.LINK
+    https://github.com/wondisha/snowflake_ps_tools
+#>
+function Get-SfWarehouseSpillage {
     [CmdletBinding()]
     param(
         [Parameter()]

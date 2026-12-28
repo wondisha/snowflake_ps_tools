@@ -1,4 +1,31 @@
-﻿function Get-SfWarehouseLoad {
+﻿<#
+.SYNOPSIS
+    Retrieves virtual warehouse concurrency and queueing load metrics.
+
+.DESCRIPTION
+    Queries historical running and queued query load for Snowflake virtual warehouses
+    over a specified lookback window in hours.
+
+.PARAMETER Name
+    Optional virtual warehouse name to filter load metrics.
+
+.PARAMETER HoursBack
+    Number of hours to look back for warehouse load metrics.
+
+.EXAMPLE
+    Get-SfWarehouseLoad -HoursBack 24
+
+    Returns warehouse load metrics across the past 24 hours.
+
+.EXAMPLE
+    Get-SfWarehouseLoad -Name 'ETL_WH' -HoursBack 168
+
+    Returns load and queueing metrics for ETL_WH over the past 7 days.
+
+.LINK
+    https://github.com/wondisha/snowflake_ps_tools
+#>
+function Get-SfWarehouseLoad {
     [CmdletBinding()]
     param([string]$Name, [int]$HoursBack = 24)
     $whereName = if ($Name) { "AND WAREHOUSE_NAME = '$($Name.Replace("'", "''"))'" } else { '' }

@@ -1,4 +1,34 @@
-﻿function Invoke-SfSessionCleanup {
+﻿<#
+.SYNOPSIS
+    Terminates runaway or long-running Snowflake queries.
+
+.DESCRIPTION
+    Identifies active queries exceeding a specified elapsed duration and cancels them.
+    Supports -WhatIf and -Confirm via ShouldProcess before terminating sessions.
+
+.PARAMETER MaxElapsedSeconds
+    Maximum allowed elapsed runtime in seconds before a query is targeted for cleanup.
+
+.PARAMETER WarehouseName
+    Optional virtual warehouse name to scope session cleanup.
+
+.PARAMETER Force
+    Bypasses confirmation prompts when canceling matching queries.
+
+.EXAMPLE
+    Invoke-SfSessionCleanup -MaxElapsedSeconds 1800 -WhatIf
+
+    Previews which active queries running longer than 30 minutes would be terminated.
+
+.EXAMPLE
+    Invoke-SfSessionCleanup -MaxElapsedSeconds 3600 -WarehouseName 'BI_WH' -Force
+
+    Cancels active queries on BI_WH running longer than 1 hour without prompting.
+
+.LINK
+    https://github.com/wondisha/snowflake_ps_tools
+#>
+function Invoke-SfSessionCleanup {
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'High')]
     param([int]$MaxElapsedSeconds = 1800, [string]$WarehouseName, [switch]$Force)
     $params = @{}

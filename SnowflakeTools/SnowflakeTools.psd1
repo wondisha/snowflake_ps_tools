@@ -1,6 +1,6 @@
 @{
     RootModule           = 'SnowflakeTools.psm1'
-    ModuleVersion        = '0.3.1'
+    ModuleVersion        = '0.3.2'
     CompatiblePSEditions = @('Core', 'Desktop')
     GUID                 = 'a7e3c9f2-4b81-4d9a-9c52-8e1f0d3b6a44'
     Author               = 'Wondi Wolde'
@@ -36,7 +36,7 @@
             Tags         = @('Snowflake', 'Database', 'Warehouse', 'FinOps', 'dbatools')
             LicenseUri   = 'https://github.com/wondisha/snowflake_ps_tools/blob/main/LICENSE'
             ProjectUri   = 'https://github.com/wondisha/snowflake_ps_tools'
-            ReleaseNotes = 'v0.3.1: Fixed blank-size handling in Get-SfWarehouseRecommendation, added MIT License metadata (LicenseUri), and updated ownership info.'
+            ReleaseNotes = 'v0.3.2: Added complete comment-based help (.SYNOPSIS, .DESCRIPTION, .PARAMETER, .EXAMPLE, .LINK) to all 18 exported cmdlets.'
         }
     }
 }

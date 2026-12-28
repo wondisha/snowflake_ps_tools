@@ -1,4 +1,43 @@
-﻿function Set-SfWarehouseSchedule {
+﻿<#
+.SYNOPSIS
+    Applies a preset or custom warehouse sizing profile for scheduled operations.
+
+.DESCRIPTION
+    Configures a virtual warehouse using a named profile or explicit size, cluster count,
+    and auto-suspend parameters. Supports -WhatIf and -Confirm via ShouldProcess.
+
+.PARAMETER Name
+    Name of the Snowflake virtual warehouse to update.
+
+.PARAMETER Profile
+    Named schedule profile to apply (for example, peak or off-peak presets).
+
+.PARAMETER Size
+    Optional warehouse size override.
+
+.PARAMETER MinClusterCount
+    Optional minimum cluster count override.
+
+.PARAMETER MaxClusterCount
+    Optional maximum cluster count override.
+
+.PARAMETER AutoSuspendSec
+    Optional auto-suspend timeout override in seconds.
+
+.EXAMPLE
+    Set-SfWarehouseSchedule -Name 'BI_WH' -Profile 'OffHours' -WhatIf
+
+    Previews the warehouse changes associated with the OffHours profile.
+
+.EXAMPLE
+    Set-SfWarehouseSchedule -Name 'ETL_WH' -Profile 'Peak' -Size 'LARGE' -AutoSuspendSec 120
+
+    Applies the Peak schedule profile with explicit size and auto-suspend overrides.
+
+.LINK
+    https://github.com/wondisha/snowflake_ps_tools
+#>
+function Set-SfWarehouseSchedule {
     [CmdletBinding(SupportsShouldProcess)]
     param(
         [Parameter(Mandatory, ValueFromPipelineByPropertyName)][string[]]$Name,

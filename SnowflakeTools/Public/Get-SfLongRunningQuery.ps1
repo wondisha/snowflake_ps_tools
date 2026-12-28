@@ -1,4 +1,40 @@
-﻿function Get-SfLongRunningQuery {
+﻿<#
+.SYNOPSIS
+    Finds queries that exceed a minimum execution duration.
+
+.DESCRIPTION
+    Identifies long-running Snowflake queries from query history or in real time,
+    with optional filtering by warehouse, user, and lookback window.
+
+.PARAMETER MinDurationSeconds
+    Minimum execution duration in seconds required to include a query.
+
+.PARAMETER Warehouse
+    Optional virtual warehouse name to filter results.
+
+.PARAMETER User
+    Optional Snowflake username to filter results.
+
+.PARAMETER HoursBack
+    Number of hours to look back when querying historical executions.
+
+.PARAMETER RealTime
+    When specified, checks currently running queries instead of historical records.
+
+.EXAMPLE
+    Get-SfLongRunningQuery -MinDurationSeconds 300 -HoursBack 24
+
+    Finds queries from the last 24 hours that ran for 5 minutes or longer.
+
+.EXAMPLE
+    Get-SfLongRunningQuery -MinDurationSeconds 120 -Warehouse 'ETL_WH' -RealTime
+
+    Lists currently executing queries on ETL_WH running longer than 2 minutes.
+
+.LINK
+    https://github.com/wondisha/snowflake_ps_tools
+#>
+function Get-SfLongRunningQuery {
     [CmdletBinding()]
     param(
         [Parameter()]

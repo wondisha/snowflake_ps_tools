@@ -1,3 +1,7 @@
+## [0.3.2] - 2026-12-28
+### Added
+- Comment-based help (`.SYNOPSIS`, `.DESCRIPTION`, `.PARAMETER`, `.EXAMPLE`, `.LINK`) across all 18 exported cmdlets so `Get-Help <Cmdlet> -Examples` and `-Full` work out of the box.
+
 # Changelog
 
 ## [0.3.0] - 2026-12-27

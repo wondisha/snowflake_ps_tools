@@ -1,4 +1,46 @@
-﻿function Get-SfQueryHistory {
+﻿<#
+.SYNOPSIS
+    Retrieves Snowflake query execution history.
+
+.DESCRIPTION
+    Queries recent execution history with filters for warehouse, user, elapsed time,
+    disk spillage, result limit, and sort order.
+
+.PARAMETER WarehouseName
+    Optional virtual warehouse name to filter query history.
+
+.PARAMETER UserName
+    Optional Snowflake username to filter query history.
+
+.PARAMETER HoursBack
+    Number of hours to look back in query history.
+
+.PARAMETER MinElapsedSeconds
+    Minimum elapsed time in seconds to include a query.
+
+.PARAMETER SpillingOnly
+    When specified, returns only queries that spilled to local or remote storage.
+
+.PARAMETER Top
+    Maximum number of query history rows to return.
+
+.PARAMETER OrderBy
+    Field used to sort the returned query history results.
+
+.EXAMPLE
+    Get-SfQueryHistory -WarehouseName 'COMPUTE_WH' -HoursBack 12 -Top 50
+
+    Returns the 50 most recent queries on COMPUTE_WH from the last 12 hours.
+
+.EXAMPLE
+    Get-SfQueryHistory -SpillingOnly -MinElapsedSeconds 60 -HoursBack 24
+
+    Finds queries from the last 24 hours that spilled storage and ran at least 60 seconds.
+
+.LINK
+    https://github.com/wondisha/snowflake_ps_tools
+#>
+function Get-SfQueryHistory {
     [CmdletBinding()]
     param([string]$WarehouseName, [string]$UserName, [int]$HoursBack = 24, [double]$MinElapsedSeconds = 0, [switch]$SpillingOnly, [int]$Top = 50, [ValidateSet('ElapsedTime', 'RemoteSpill', 'LocalSpill', 'QueuedTime')][string]$OrderBy = 'ElapsedTime')
     $filters = [System.Collections.Generic.List[string]]::new()

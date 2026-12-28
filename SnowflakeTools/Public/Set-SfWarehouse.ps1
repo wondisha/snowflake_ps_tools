@@ -1,4 +1,43 @@
-﻿function Set-SfWarehouse {
+﻿<#
+.SYNOPSIS
+    Modifies configuration settings on a Snowflake virtual warehouse.
+
+.DESCRIPTION
+    Updates warehouse size, cluster scaling bounds, auto-suspend timeout, or scaling
+    policy. Supports -WhatIf and -Confirm via ShouldProcess.
+
+.PARAMETER Name
+    Name of the Snowflake virtual warehouse to modify.
+
+.PARAMETER Size
+    Target warehouse size (for example, 'X-SMALL', 'SMALL', 'MEDIUM', 'LARGE').
+
+.PARAMETER MinClusterCount
+    Minimum number of clusters for a multi-cluster warehouse.
+
+.PARAMETER MaxClusterCount
+    Maximum number of clusters for a multi-cluster warehouse.
+
+.PARAMETER AutoSuspendSec
+    Auto-suspend timeout in seconds.
+
+.PARAMETER ScalingPolicy
+    Multi-cluster scaling policy (for example, 'STANDARD' or 'ECONOMY').
+
+.EXAMPLE
+    Set-SfWarehouse -Name 'COMPUTE_WH' -AutoSuspendSec 60
+
+    Updates COMPUTE_WH to automatically suspend after 60 seconds of inactivity.
+
+.EXAMPLE
+    Set-SfWarehouse -Name 'BI_WH' -Size 'MEDIUM' -MinClusterCount 1 -MaxClusterCount 3 -ScalingPolicy 'ECONOMY' -WhatIf
+
+    Previews scaling and policy updates for BI_WH without applying changes.
+
+.LINK
+    https://github.com/wondisha/snowflake_ps_tools
+#>
+function Set-SfWarehouse {
     [CmdletBinding(SupportsShouldProcess)]
     param(
         [Parameter(Mandatory, ValueFromPipelineByPropertyName)][string]$Name,
