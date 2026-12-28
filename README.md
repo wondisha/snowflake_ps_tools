@@ -1,6 +1,10 @@
 # SnowflakeTools
 
 [![PowerShell Gallery Version](https://img.shields.io/powershellgallery/v/SnowflakeTools?label=PSGallery)](https://www.powershellgallery.com/packages/SnowflakeTools)
+[![PowerShell Gallery Downloads](https://img.shields.io/powershellgallery/dt/SnowflakeTools?label=Downloads)](https://www.powershellgallery.com/packages/SnowflakeTools)
+[![License: MIT](https://img.shields.io/github/license/wondisha/snowflake_ps_tools)](https://github.com/wondisha/snowflake_ps_tools/blob/main/LICENSE)
+
+[![PowerShell Gallery Version](https://img.shields.io/powershellgallery/v/SnowflakeTools?label=PSGallery)](https://www.powershellgallery.com/packages/SnowflakeTools)
 
 A PowerShell module (`v0.3.2`) for managing and monitoring Snowflake instances using passwordless RSA key-pair JWT authentication.
 
