@@ -1,6 +1,6 @@
 # SnowflakeTools
 
-A PowerShell module (`v0.3.0`) for managing and monitoring Snowflake instances using passwordless RSA key-pair JWT authentication.
+A PowerShell module (`v0.3.2`) for managing and monitoring Snowflake instances using passwordless RSA key-pair JWT authentication.
 
 ## Repository Structure
 
