@@ -1,5 +1,7 @@
 # SnowflakeTools
 
+[![PowerShell Gallery Version](https://img.shields.io/powershellgallery/v/SnowflakeTools?label=PSGallery)](https://www.powershellgallery.com/packages/SnowflakeTools)
+
 A PowerShell module (`v0.3.2`) for managing and monitoring Snowflake instances using passwordless RSA key-pair JWT authentication.
 
 ## Repository Structure
